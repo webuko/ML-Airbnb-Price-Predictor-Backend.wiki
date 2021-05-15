@@ -1,1 +1,1 @@
-Welcome to the backend wiki!
+Hello there! This Wiki is all about explaining this project in more detail. At the moment, it is used for explaining the usage of the API (see [API Documentation](https://github.com/webuko/backend/wiki/API-Documentation)). We will add more information here, should need be in the future.
