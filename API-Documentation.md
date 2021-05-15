@@ -1,1 +1,1 @@
-Welcome to the API Documentation
+This Page is dedicated to explaining the API usage.
