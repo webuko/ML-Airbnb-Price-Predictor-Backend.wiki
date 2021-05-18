@@ -66,6 +66,25 @@ Whether a GET or POST request is made, the request response is always a JSON arr
 #### GET method
 Per default this method retrieves all listings including such that contain empty values for certain attributes. If you want to avoid this behaviour, please use the POST method instead (see below).
 
+Example (Python):
+
+```
+>>> import requests
+>>> r = requests.get('http://localhost:5000/api/allListings')
+>>> r.json()
+[{'id': 2015.0,
+  'name': 'Berlin-Mitte Value! Quiet courtyard/very central',
+  'description': 'Great location!  30 of 75 sq meters. This wood floored/high ceiling typical Berlin "Altbau" section of an apartment consists of 1 simple large room, a small kitchen and a bathroom + shower. The apartment is in Mitte, close to Prenzlauer Berg/Mauerpark. Perfect for short visits, singles or couples. Your section is closed from the rest of the bigger flat wich is not noticeable. Private entrance, kitchen and full bathroom. You will not be sharing your space in any way. A+++ location! This „Einliegerwohnung“ is an extention of a larger apartment with a separate entrance, bathroom and kitchen. The door to the rest of the apartment is soundproof, hidden, locked and barely noticable (behind mirror in pictures). Your 30 sq meters are facing a quiet courtyard. This wood floored/high ceiling typical Berlin "Altbau" apartment consists of 1 large room with a large double bed, optionally with an extra matress for a 3rd guest), a small kitchen suitable for preparing simple meals, a bathroom + shower',
+  'neighbourhood': 'Mitte',
+  'latitude': 52.53454,
+  'longitude': 13.40256,
+  'accommodates': 3.0,
+  'bathrooms': 1.0,
+  'bedrooms': 1.0},
+...
+]
+```
+
 #### POST method
 In order to use this method, provide the parameter as form data. The following parameters are relevant in this matter:
 - fields `JSON array`
@@ -79,6 +98,25 @@ In order to use this method, provide the parameter as form data. The following p
   This parameter defines whether only listings should be retrieved that contain a non-empty value for all requested fields, as defined by the fields parameter (see above).
 
   Example usage (value): `true`
+
+Example (Python):
+
+```
+>>> import requests
+>>> import json
+>>> data = {
+    "fields": json.dumps(['price', 'bathrooms']),
+    "force_fields": json.dumps(True)
+    }
+>>> r = requests.post('http://localhost:5000/api/allListings', data=data)
+>>> r.json()
+[{'bathrooms': 1.0, 'price': 60.0},
+ {'bathrooms': 1.0, 'price': 90.0},
+ {'bathrooms': 1.0, 'price': 28.0},
+ {'bathrooms': 1.0, 'price': 125.0},
+ ...
+]
+```
 
   
 
