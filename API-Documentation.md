@@ -175,6 +175,78 @@ Example (Python):
 ]
 ```
 
+The request response is always a JSON array of objects. Two HTML codes are important for this method:
+- `200`: Everything was okay.
+- `400`: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
+
+
 #### `pricePrediction`
 ***
-tbd
+This method can be used to get a price estimation for a not yet listed apartment. Request can be made with HTTP POST. The following parameters must be submitted:
+- bathrooms `integer` _required_
+  
+  Number of bathrooms in the apartment.
+
+- bedrooms `integer` _required_
+
+  Number of bedrooms in the apartment.
+
+- accommodates `integer` _required_
+
+  Number of accommodates the apartment has room for.
+
+- gym `binary integer` _required_
+
+  Whether the apartment offers a gym.
+
+- ac `binary integer` _required_
+
+  Whether there's air conditioning in the apartment.
+
+- elevator `binary integer` _required_
+
+  Whether there is an elevator in the apartment building.
+
+- guest_included `string` _required_
+
+  Number of guests included in the price.
+
+- neighbourhood `string` _required_
+
+  Name of the neighbourhood.
+
+- property_type `string` _required_
+
+  Type of the property.
+
+- room_type `string` _required_
+
+  Type of the room.
+
+The response is a `JSON object`. The `object` contains a key `prediction` whose value represents the predicted price. Two HTML codes are important for this method:
+
+200: Everything was okay.
+400: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
+
+
+Example (Python):
+```
+>>> import requests
+>>> import json
+>>> data = {
+    'bathrooms': 1,
+    'bedrooms': 2,
+    'accommodates': 2,
+    'guests_included': 1,
+    'gym': 0,
+    'ac': 1,
+    'elevator': 1,
+    'neighbourhood': json.dumps('Mitte'),
+    'property_type': json.dumps('House'),
+    'room_type': json.dumps('Private Room')
+}
+>>> r = requests.post('http://localhost:5000/api/pricePrediction', data=data)
+>>> r.json()
+{"price": "16.7165146"}
+```
+
