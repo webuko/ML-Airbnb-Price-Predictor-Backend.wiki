@@ -1,7 +1,7 @@
 ### General Use
 
-
 All API methods can be called via `/api/method_name`. There is no authentication involved as all data and software in this project is open source. Data cannot be altered, only retrieved. API methods make us of the HTTP methods GET and POST. Where applicable, is specified below.
+
 
 ### API methods
 
@@ -87,13 +87,13 @@ Example (Python):
 
 #### POST method
 In order to use this method, provide the parameter as form data. The following parameters are relevant in this matter:
-- fields `JSON array`
+- fields `JSON array` _required_
 
   This parameter specifies which attributes for each listing should be retrieved. It should be provided as JSON array of string values.
 
   Example usage (value): `["price", "bedrooms"]`
 
-- force_fields `boolean`
+- force_fields `boolean` _optional_
 
   This parameter defines whether only listings should be retrieved that contain a non-empty value for all requested fields, as defined by the fields parameter (see above).
 
@@ -105,8 +105,8 @@ Example (Python):
 >>> import requests
 >>> import json
 >>> data = {
-    "fields": json.dumps(['price', 'bathrooms']),
-    "force_fields": json.dumps(True)
+    'fields': json.dumps(['price', 'bathrooms']),
+    'force_fields': json.dumps(True)
     }
 >>> r = requests.post('http://localhost:5000/api/allListings', data=data)
 >>> r.json()
@@ -118,12 +118,62 @@ Example (Python):
 ]
 ```
 
-  
 
 #### `filterListings`
 ***
-tbd
+This method is used to retrieve filtered listings. Additionally, the retrieved attributes per listing can be filtered (similar as for [`allListings`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#alllistings)). For this purpose, the method implements the POST HTTP method. The following parameters exist for this method:
+- criteria `JSON object` _required_
 
+  Each key in this parameter represents a single filter criterium. The allowed filtering criteria are listed below.
+
+  - price `JSON array` _numeric range_
+  - bedrooms `JSON array` _numeric range_
+  - bathrooms `JSON array` _numeric range_
+  - accommodates `JSON array` _numeric range_
+  - property_type `JSON array` _string value_
+  - room_type `JSON array` _string value_
+  - neighbourhood `JSON array` _string value_
+
+  Note that none of the above filter criteria are required. However, two different types are defined:
+  - _numeric range_
+
+    This type represents - as the name suggests - a numeric range. The `JSON array` needs to be of length two. The first position in the array corresponds to the lower bound (inclusive) and the second position to the upper pound (inclusive). This type is implemented for numeric attributes such as the price or number of bathrooms.
+
+  - _string value_
+  
+    This type is meant for non-numeric attributes, i.e. where filtering can only be done based on equality. Note that the criteria above (denoted with _string value_) are also represented by a `JSON array`, i.e. it is possible to filter for multiple string values. For example, it would be possible to filter for listings of different neighbourhoods.
+
+  Criteria with type `JSON array` are, in fact, meant to represent a numeric range. Consequently, the `JSON array` should consist of two `integers`. The first position denotes the lower bound (including) and the second position corresponds to the upper bound (including).  
+
+- fields `JSON array` _optional_
+
+  Have a look [here](https://github.com/webuko/backend/wiki/API-Documentation/_edit#post-method) for more details.
+
+- force_fields `boolean`_optional_
+
+  Have a look [here](https://github.com/webuko/backend/wiki/API-Documentation/_edit#post-method) for more details.
+
+
+Example (Python):
+
+```
+>>> import requests
+>>> import json
+>>> data = {
+    'criteria': json.dumps({'price': [100, 200], 'neighbourhood': ['Mitte']}),
+    'fields': json.dumps(['name', 'price', 'neighbourhood'])
+}
+>>> r = requests.post('http://localhost:5000/api/filterListings', data=data)
+>>> r.json()
+[{'name': 'Prenzel garden with leafy terrace (quiet Guests)',
+  'neighbourhood': 'Mitte',
+  'price': 160.0},
+ {'name': 'Rooftop apt. w/ great view, 2 bedrooms,2 bathrooms',
+  'neighbourhood': 'Mitte',
+  'price': 150.0},
+ ...
+]
+```
 
 #### `pricePrediction`
 ***
