@@ -86,7 +86,7 @@ Example (Python):
 ```
 
 #### POST method
-In order to use this method, provide the parameter as form data. The following parameters are relevant in this matter:
+In order to use this method, provide the request as `JSON object`. The following parameters/keys are relevant in this matter:
 - fields `JSON array` _required_
 
   This parameter specifies which attributes for each listing should be retrieved. It should be provided as JSON array of string values.
@@ -105,10 +105,10 @@ Example (Python):
 >>> import requests
 >>> import json
 >>> data = {
-    'fields': json.dumps(['price', 'bathrooms']),
-    'force_fields': json.dumps(True)
-    }
->>> r = requests.post('http://localhost:5000/api/allListings', data=data)
+    'fields': ['price', 'bathrooms'],
+    'force_fields': True
+}
+>>> r = requests.post('http://localhost:5000/api/allListings', json=data)
 >>> r.json()
 [{'bathrooms': 1.0, 'price': 60.0},
  {'bathrooms': 1.0, 'price': 90.0},
@@ -121,7 +121,7 @@ Example (Python):
 
 #### `filterListings`
 ***
-This method is used to retrieve filtered listings. Additionally, the retrieved attributes per listing can be filtered (similar as for [`allListings`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#alllistings)). For this purpose, the method implements the POST HTTP method. The following parameters exist for this method:
+This method is used to retrieve filtered listings. Additionally, the retrieved attributes per listing can be filtered (similar as for [`allListings`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#alllistings)). For this purpose, the method implements the POST HTTP method. To use this method, provide the request as `JSON object`. The following parameters/keys are relevant in this matter:
 - criteria `JSON object` _required_
 
   Each key in this parameter represents a single filter criterium. The allowed filtering criteria are listed below.
@@ -158,12 +158,11 @@ Example (Python):
 
 ```
 >>> import requests
->>> import json
 >>> data = {
-    'criteria': json.dumps({'price': [100, 200], 'neighbourhood': ['Mitte']}),
-    'fields': json.dumps(['name', 'price', 'neighbourhood'])
+    'criteria': {'price': [100, 200], 'neighbourhood': ['Mitte']},
+    'fields': ['name', 'price', 'neighbourhood']
 }
->>> r = requests.post('http://localhost:5000/api/filterListings', data=data)
+>>> r = requests.post('http://localhost:5000/api/filterListings', json=data)
 >>> r.json()
 [{'name': 'Prenzel garden with leafy terrace (quiet Guests)',
   'neighbourhood': 'Mitte',
@@ -182,7 +181,7 @@ The request response is always a JSON array of objects. Two HTML codes are impor
 
 #### `pricePrediction`
 ***
-This method can be used to get a price estimation for a not yet listed apartment. Request can be made with HTTP POST. The following parameters must be submitted:
+This method can be used to get a price estimation for a not yet listed apartment. Request can be made with HTTP POST. The following parameters must be submitted as form data:
 - bathrooms `integer` _required_
   
   Number of bathrooms in the apartment.
