@@ -240,9 +240,9 @@ Example (Python):
     'gym': 0,
     'ac': 1,
     'elevator': 1,
-    'neighbourhood': json.dumps('Mitte'),
-    'property_type': json.dumps('House'),
-    'room_type': json.dumps('Private Room')
+    'neighbourhood': 'Mitte',
+    'property_type': 'House',
+    'room_type': 'Private Room'
 }
 >>> r = requests.post('http://localhost:5000/api/pricePrediction', data=data)
 >>> r.json()
