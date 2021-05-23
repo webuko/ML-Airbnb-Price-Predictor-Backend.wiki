@@ -231,7 +231,6 @@ The response is a `JSON object`. The `object` contains a key `prediction` whose 
 Example (Python):
 ```
 >>> import requests
->>> import json
 >>> data = {
     'bathrooms': 1,
     'bedrooms': 2,
@@ -249,3 +248,42 @@ Example (Python):
 {"price": "16.7165146"}
 ```
 
+#### `pricePredictionParamValues`
+***
+This method can be used to retrieve the valid values for the parameters of the [`pricePrediction`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#priceprediction) method. Request can only be made with HTTP GET.
+
+The response is a `JSON object`. Each key in the response object corresponds to a parameter in a [`pricePrediction`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#priceprediction) request. The keys' values are, again, `JSON objects` with two keys: `type` and `values`. `values` is always a `JSON array`, however, `type` defines how to interpret `values`:
+
+- `num`
+
+  In this case, `values` represents a numeric range. `values` contains two elements, where the first element corresponds to the lower bound of the range (inclusive) and the second element to the upper bound (inclusive).
+
+- `binary`
+
+  In this case, the values in `values` represents the valid values for the corresponding parameter.
+
+- `string`
+
+  In this case, the values in `values` represents the valid values for the corresponding parameter.
+
+Example (Python):
+```
+>>> import requests
+>>> r = requests.get('http://localhost:5000/api/pricePredictionParamValues')
+>>> r.json()
+{'bathrooms': {'type': 'num', 'values': [0, 100]},
+ 'bedrooms': {'type': 'num', 'values': [0, 100]},
+ 'accommodates': {'type': 'num', 'values': [0, 100]},
+ 'guests_included': {'type': 'num', 'values': [0, 100]},
+ 'gym': {'type': 'binary', 'values': [0, 1]},
+ 'ac': {'type': 'binary', 'values': [0, 1]},
+ 'elevator': {'type': 'binary', 'values': [0, 1]},
+ 'neighbourhood': {'type': 'string',
+  'values': ['Adlershof',
+   'Albrechtstr.',
+   ...
+  ]
+ },
+ ...
+}
+```
