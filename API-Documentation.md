@@ -198,15 +198,15 @@ This method can be used to get a price estimation for a not yet listed apartment
 
   Number of guests included in the price.
 
-- gym `binary integer` _required_
+- gym `binary` _required_
 
   Whether the apartment offers a gym.
 
-- ac `binary integer` _required_
+- ac `binary` _required_
 
   Whether there's air conditioning in the apartment.
 
-- elevator `binary integer` _required_
+- elevator `binary` _required_
 
   Whether there is an elevator in the apartment building.
 
