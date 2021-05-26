@@ -194,6 +194,10 @@ This method can be used to get a price estimation for a not yet listed apartment
 
   Number of accommodates the apartment has room for.
 
+- guest_included `integer` _required_
+
+  Number of guests included in the price.
+
 - gym `binary integer` _required_
 
   Whether the apartment offers a gym.
@@ -205,10 +209,6 @@ This method can be used to get a price estimation for a not yet listed apartment
 - elevator `binary integer` _required_
 
   Whether there is an elevator in the apartment building.
-
-- guest_included `string` _required_
-
-  Number of guests included in the price.
 
 - neighbourhood `string` _required_
 
