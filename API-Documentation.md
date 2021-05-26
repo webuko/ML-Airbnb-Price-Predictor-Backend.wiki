@@ -1,6 +1,6 @@
 ### General Use
 
-All API methods can be called via `/api/method_name`. There is no authentication involved as all data and software in this project is open source. Data cannot be altered, only retrieved. API methods make us of the HTTP methods GET and POST. Where applicable, is specified below.
+All API methods can be called via `/api/method_name`. There is no authentication involved as all data and software in this project is open source. Data cannot be altered, only retrieved. API methods make use of the HTTP methods GET and POST. Where applicable, is specified below.
 
 
 ### API methods
