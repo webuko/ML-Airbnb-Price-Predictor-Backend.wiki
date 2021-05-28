@@ -2,6 +2,8 @@
 
 All API methods can be called via `/api/method_name`. There is no authentication involved as all data and software in this project is open source. Data cannot be altered, only retrieved. API methods make use of the HTTP methods GET and POST. Where applicable, is specified below.
 
+**Note, that we also provide a Swagger-based API documentation. Once the application is started, it can be accessed with the following URL: [http:localhost:5000/apidocs](http:localhost:5000/apidocs).**
+
 
 ### API methods
 
