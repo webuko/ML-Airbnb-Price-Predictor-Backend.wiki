@@ -287,3 +287,70 @@ Example (Python):
  ...
 }
 ```
+
+#### `avgPricePerNeighbourhood`
+***
+This method can be used to get the average price per neighbourhood. Additionally, the geojson data for a neighbourhood is returned, as well.  The method implements two HTTP methods: GET and POST. The GET method does not apply any pre-filtering (before aggregating listings per neighbourhood), while the POST method allows to apply such filtering, similarly [`filterListings`](https://github.com/webuko/backend/wiki/API-Documentation#filterlistings). In any case, a `JSON object` with the following keys is returned:
+
+  - avgPrice `float`
+    
+    The average price of the neighbourhood (in $).
+
+  - relAvgPrice `float`
+
+    A relative value in the range [0, 1], where the value for the neighbourhood with the highest absolute average price is set to 1.
+
+  - neighbourhood `string`
+
+    The name of the neighbourhood.
+
+  - geometry `object`
+
+    A geojson object for the corresponding returned neighbourhood.
+
+Whether a GET or POST request is made, the request response is always a JSON array of objects. Two HTML codes are important for this method:
+  - `200`: Everything was okay.
+  - `400`: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
+
+#### GET method
+
+Example (Python):
+```
+>>> import requests
+>>> r = requests.get('http://localhost:5000/api/avgPricePerNeighbourhood')
+>>> r.json()
+[{'avgPrice': 43.476190476190474,
+  'neighbourhood': 'Köpenick-Süd',
+  'relAvgPrice': 0.12825871508433642,
+  'geometry': {'type': 'MultiPolygon',
+   'coordinates': [[[[13.572964, 52.438657],
+   ...]]]
+ },
+ ...
+]
+```
+
+#### POST method
+
+As stated above, the POST method allows to apply a pre-filtering. It follows the same principle as for the [`filterListings`](https://github.com/webuko/backend/wiki/API-Documentation/_edit#filterlistings) methods, however, only the `criteria` parameter is allowed. For a detailed explanation of this parameter, please have a look a the mentioned (method)[https://github.com/webuko/backend/wiki/API-Documentation/_edit#filterlistings].
+
+Example (Python):
+```
+>>> import requests
+>>> data = {
+    'criteria': {
+        'bedrooms': [2, 5]
+    }
+}
+>>> r = requests.post('http://localhost:5000/api/avgPricePerNeighbourhood')
+>>> r.json
+[{'avgPrice': 43.476190476190474,
+  'neighbourhood': 'Köpenick-Süd',
+  'relAvgPrice': 0.12825871508433642,
+  'geometry': {'type': 'MultiPolygon',
+   'coordinates': [[[[13.572964, 52.438657],
+   ...]]]
+  },
+  ...
+]
+```
