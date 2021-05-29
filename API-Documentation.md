@@ -183,7 +183,7 @@ The request response is always a JSON array of objects. Two HTML codes are impor
 
 #### `pricePrediction`
 ***
-This method can be used to get a price estimation for a not yet listed apartment. Request can be made with HTTP POST. The following parameters must be submitted as form data:
+This method can be used to get a price estimation for a not yet listed apartment. Request can be made with HTTP POST. The following parameters must be submitted as `JSON object` with the following keys:
 - bathrooms `integer` _required_
   
   Number of bathrooms in the apartment.
