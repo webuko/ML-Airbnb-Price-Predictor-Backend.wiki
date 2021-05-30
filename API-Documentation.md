@@ -155,6 +155,9 @@ This method is used to retrieve filtered listings. Additionally, the retrieved a
 
   Have a look [here](https://github.com/webuko/backend/wiki/API-Documentation/_edit#post-method) for more details.
 
+The request response is always a JSON array of objects. Two HTML codes are important for this method:
+  - `200`: Everything was okay.
+  - `400`: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
 
 Example (Python):
 
@@ -175,10 +178,6 @@ Example (Python):
  ...
 ]
 ```
-
-The request response is always a JSON array of objects. Two HTML codes are important for this method:
-- `200`: Everything was okay.
-- `400`: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
 
 
 #### `pricePrediction`
@@ -226,8 +225,8 @@ This method can be used to get a price estimation for a not yet listed apartment
 
 The response is a `JSON object`. The `object` contains a key `prediction` whose value represents the predicted price. Two HTML codes are important for this method:
 
-200: Everything was okay.
-400: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
+  - 200: Everything was okay.
+  - 400: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
 
 
 Example (Python):
