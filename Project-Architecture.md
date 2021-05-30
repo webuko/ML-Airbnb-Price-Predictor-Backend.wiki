@@ -23,7 +23,3 @@ The folder `db/` contains the necessary files to build a [MongoDB](https://www.m
 #### Tensorflow
 
 The folder `tensorflow/` is used to build the price prediction model for this project. It contains the jupyter notebook `price_predictor.ipynb` that can be used to feed airbnb data, train a model and create a pickle file that can then be added to the `api/code/encoders/` directory to be consumed by the flask api.
-
-## Frontend
-
-tbd - explain structure of repo
