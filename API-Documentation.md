@@ -268,6 +268,11 @@ The response is a `JSON object`. Each key in the response object corresponds to 
 
   In this case, the values in `values` represents the valid values for the corresponding parameter.
 
+The request response is always a JSON object. Two HTML codes are important for this method:
+
+200: Everything was okay.
+400: Oops, something went wrong. Check the error message and make sure data is correctly submitted.
+
 Example (Python):
 ```
 >>> import requests
