@@ -14,15 +14,15 @@ The backend contains three main partitions:
 
 #### API
 
-The folder `api` is split into the actual code (`code/`) and unit tests (`tests/`). The folder `code/` contains the models (`encoders/`) and the flask project (`flaskr/`). The built in [Swagger UI](https://swagger.io/solutions/api-documentation/) provides a detailed API documentation.
+The folder `api/` is split into the actual code (`code/`) and unit tests (`tests/`). The folder `code/` contains the models (`encoders/`) and the flask project (`flaskr/`). The built in [Swagger UI](https://swagger.io/solutions/api-documentation/) provides a detailed API documentation.
 
 #### DB
 
-The folder `db` contains the necessary files to build a [MongoDB](https://www.mongodb.com/) docker container and a separate container to seed the data (present in this folder) to this mongoDB container. Since a mongoDB as a container cannot be built with loaded data, the data needs to be seeded into the started up empty mongoDB container. This is done with the docker file `Dockerfile.seed` upon starting the application with the provided `docker-compose` files.
+The folder `db/` contains the necessary files to build a [MongoDB](https://www.mongodb.com/) docker container and a separate container to seed the data (present in this folder) to this mongoDB container. Since a mongoDB as a container cannot be built with loaded data, the data needs to be seeded into the started up empty mongoDB container. This is done with the docker file `Dockerfile.seed` upon starting the application with the provided `docker-compose` files.
 
 #### Tensorflow
 
-The folder `tensorflow` is used to build the price prediction model for this project. It contains the jupyter notebook `price_predictor.ipynb` that can be used to feed airbnb data, train a model and create a pickle file that can then be added to the `api/code/encoders` directory to be consumed by the flask api.
+The folder `tensorflow/` is used to build the price prediction model for this project. It contains the jupyter notebook `price_predictor.ipynb` that can be used to feed airbnb data, train a model and create a pickle file that can then be added to the `api/code/encoders` directory to be consumed by the flask api.
 
 ## Frontend
 
